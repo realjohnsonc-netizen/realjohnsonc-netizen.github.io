@@ -1,0 +1,233 @@
+/* ===== DESIGN TOKENS: reusable colours and easing, defined once on the root ===== */
+:root {
+  --bg: #000;                                   /* Page background: pure black */
+  --bg-2: #0a0a0a;                              /* Slightly lighter black (spare shade) */
+  --card: #111;                                 /* Card background: dark grey */
+  --text: #f5f5f7;                              /* Main text: Apple-style off-white */
+  --muted: #86868b;                             /* Secondary text: soft grey */
+  --green: #30d158;                             /* Accent colour: Apple-style green */
+  --green-dim: rgba(48, 209, 88, 0.15);         /* Transparent green for glows and pills */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* Smooth "ease-out" curve used by animations */
+}
+
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; } /* Remove default spacing; padding counts inside element width */
+html { scroll-behavior: smooth; }               /* Anchor links scroll smoothly instead of jumping */
+
+body {
+  background: var(--bg);                        /* Black page background */
+  color: var(--text);                           /* Default text colour */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif; /* Apple system font first, then fallbacks */
+  -webkit-font-smoothing: antialiased;          /* Crisper text on macOS/iOS */
+  overflow-x: hidden;                           /* Prevent sideways scrolling from animations */
+  line-height: 1.5;                             /* Comfortable line spacing */
+}
+
+a { color: inherit; text-decoration: none; }    /* Links take surrounding colour and have no underline */
+.green { color: var(--green); }                 /* Utility class: green text */
+
+/* ===== SCROLL PROGRESS BAR + CURSOR GLOW ===== */
+.progress {
+  position: fixed; top: 0; left: 0;             /* Pinned to the top-left of the screen */
+  height: 2px; width: 0;                        /* Thin bar; JS grows the width as you scroll */
+  background: var(--green); z-index: 200;       /* Green fill, above everything else */
+  box-shadow: 0 0 12px var(--green);            /* Neon glow around the bar */
+}
+.glow {
+  position: fixed; top: 0; left: 0;             /* Fixed so it follows the mouse; JS sets the position */
+  width: 500px; height: 500px;                  /* Size of the glow circle */
+  border-radius: 50%; pointer-events: none;     /* Make it round and let clicks pass through */
+  z-index: 0;                                   /* Sits behind the content */
+  background: radial-gradient(circle, rgba(48,209,88,.12), transparent 65%); /* Soft green fading to clear */
+  transform: translate(-50%, -50%);             /* Centres the circle on the cursor */
+  transition: opacity .4s;                      /* Smooth fade if opacity changes */
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;   /* Stretches across the top of the screen */
+  z-index: 100;                                 /* Above page content */
+  display: flex; justify-content: space-between; align-items: center; /* Logo left, links right, vertically centred */
+  padding: 16px 5vw;                            /* Inner spacing */
+  background: rgba(0,0,0,.6);                   /* Semi-transparent black */
+  backdrop-filter: saturate(180%) blur(20px);   /* Frosted-glass blur like Apple's nav */
+  -webkit-backdrop-filter: saturate(180%) blur(20px); /* Safari version of the blur */
+  border-bottom: 1px solid rgba(255,255,255,.06); /* Faint line under the bar */
+  transition: transform .5s var(--ease);        /* Smooth slide when hiding/showing */
+}
+.nav.hide { transform: translateY(-100%); }     /* Slides the bar off-screen (class added by JS) */
+.nav__logo { font-weight: 600; font-size: 1.1rem; letter-spacing: -.02em; } /* Logo text style */
+.nav__logo span { color: var(--green); }        /* Green dot in the logo */
+.nav__links { display: flex; gap: 2rem; list-style: none; } /* Links in a row without bullets */
+.nav__links a { font-size: .85rem; color: var(--muted); transition: color .3s; } /* Grey links that fade on hover */
+.nav__links a:hover { color: var(--green); }    /* Link turns green on hover */
+
+/* ===== GENERAL SECTION LAYOUT ===== */
+.section {
+  position: relative; z-index: 1;               /* Sits above the glow layer */
+  min-height: 100vh;                            /* Each section fills at least one screen */
+  padding: 140px 8vw;                           /* Generous breathing room */
+  display: flex; flex-direction: column; justify-content: center; /* Stack content, centred vertically */
+  max-width: 1200px; margin: 0 auto;            /* Limit width and centre the section */
+}
+.eyebrow {
+  color: var(--green); font-size: .9rem; font-weight: 600; /* Small green label */
+  letter-spacing: .15em; text-transform: uppercase; /* Spaced-out capitals */
+  margin-bottom: 1.5rem;                        /* Gap below the label */
+}
+.h2 {
+  font-size: clamp(2.4rem, 7vw, 5rem);          /* Fluid size: min 2.4rem, max 5rem */
+  font-weight: 700; letter-spacing: -.04em; line-height: 1.05; /* Bold, tight Apple-style headline */
+  margin-bottom: 3rem;                          /* Gap below the headline */
+}
+.h2.big { font-size: clamp(3rem, 10vw, 8rem); } /* Larger variant used in Contact */
+
+/* ===== HERO ===== */
+.hero { text-align: center; align-items: center; } /* Centre hero content horizontally */
+.hero__title {
+  font-size: clamp(4rem, 15vw, 12rem);          /* Huge fluid name */
+  font-weight: 700; letter-spacing: -.06em; line-height: .95; /* Bold with very tight spacing */
+}
+.line { display: block; overflow: hidden; padding-bottom: .08em; } /* Each name line clips its sliding text; padding stops letter cut-off */
+.line__inner {
+  display: inline-block;                        /* Allows the text to be transformed */
+  transform: translateY(110%);                  /* Start hidden below the clipping box */
+  animation: rise 1.2s var(--ease) forwards;    /* Slide up and stay in place */
+}
+.line:nth-child(2) .line__inner { animation-delay: .15s; } /* Last name rises slightly after first name */
+.green.line__inner, .line__inner.green {
+  background: linear-gradient(90deg, #30d158, #a8ff78, #30d158); /* Green-to-light-green gradient */
+  background-size: 200% auto;                   /* Oversize so it can slide for the shimmer */
+  -webkit-background-clip: text; background-clip: text; /* Show the gradient only inside the letters */
+  -webkit-text-fill-color: transparent;         /* Make the letter fill transparent so gradient shows */
+  animation: rise 1.2s var(--ease) .15s forwards, shimmer 4s linear infinite; /* Slide up, then shimmer forever */
+}
+@keyframes rise { to { transform: translateY(0); } } /* Animation end state: text in its normal position */
+@keyframes shimmer { to { background-position: 200% center; } } /* Moves the gradient sideways */
+
+.hero__sub {
+  margin-top: 2rem;                             /* Space under the name */
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);      /* Fluid subtitle size */
+  color: var(--muted); font-weight: 500;        /* Grey, medium weight */
+  min-height: 2.4em;                            /* Reserve space so layout doesn't jump while typing */
+}
+.cursor { color: var(--green); animation: blink 1s steps(1) infinite; } /* Green blinking typing cursor */
+@keyframes blink { 50% { opacity: 0; } }        /* Hides the cursor halfway through each cycle */
+
+.scroll-cue {
+  position: absolute; bottom: 40px; left: 50%;  /* Place at bottom centre of hero */
+  transform: translateX(-50%);                  /* Centre exactly on the 50% line */
+  width: 26px; height: 44px;                    /* Mouse-icon size */
+  border: 2px solid var(--muted); border-radius: 20px; /* Grey rounded outline */
+}
+.scroll-cue span {
+  position: absolute; top: 8px; left: 50%;      /* Start near the top-centre of the icon */
+  width: 4px; height: 8px; margin-left: -2px;   /* Small pill shape, centred */
+  background: var(--green); border-radius: 2px; /* Green rounded dot */
+  animation: scrollDot 1.8s var(--ease) infinite; /* Repeating downward motion */
+}
+@keyframes scrollDot { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(18px); } } /* Dot moves down while fading out */
+
+/* ===== SECTION DIVIDERS (animated line between sections) ===== */
+.divider {
+  position: relative; height: 120px; z-index: 1; /* Space between sections */
+  display: flex; justify-content: center; align-items: center; /* Centre the line */
+}
+.divider span {
+  display: block; width: 2px; height: 0;        /* Thin line that starts with no height */
+  background: linear-gradient(to bottom, transparent, var(--green)); /* Fades in toward green */
+  box-shadow: 0 0 20px var(--green);            /* Neon glow */
+  transition: height 1.2s var(--ease);         /* Animates the line growing down */
+  position: relative;                           /* Anchor for the end dot */
+}
+.divider span::after {
+  content: ""; position: absolute; bottom: -4px; left: 50%; /* Dot at the bottom end of the line */
+  width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; /* Small centred circle */
+  background: var(--green); box-shadow: 0 0 20px 4px var(--green); /* Glowing green fill */
+  transform: scale(0); transition: transform .6s var(--ease) .9s; /* Hidden, then pops in after the line */
+}
+.divider.in span { height: 100%; }              /* When visible, line grows to full height */
+.divider.in span::after { transform: scale(1); } /* When visible, dot pops to full size */
+
+/* ===== ABOUT PARAGRAPH (word-by-word highlight) ===== */
+.statement {
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);      /* Large fluid text */
+  font-weight: 600; letter-spacing: -.02em; line-height: 1.35; /* Semi-bold, slightly tight */
+}
+.statement .w { color: #2a2a2d; transition: color .5s ease; } /* Words start dark grey and fade smoothly */
+.statement .w.on { color: var(--text); }        /* Lit-up words turn white */
+.statement .w.on.key { color: var(--green); }   /* Lit-up keywords turn green */
+
+/* ===== SKILL CARDS ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; } /* Auto-wrapping grid, cards at least 250px wide */
+.card {
+  background: var(--card); border: 1px solid rgba(255,255,255,.07); /* Dark card with faint border */
+  border-radius: 24px; padding: 32px;           /* Rounded corners and inner spacing */
+  transition: border-color .4s, box-shadow .4s, transform .3s ease-out; /* Smooth hover effects */
+  transform-style: preserve-3d; will-change: transform; /* Prepares for smooth 3D tilting */
+}
+.card:hover { border-color: rgba(48,209,88,.5); box-shadow: 0 0 40px var(--green-dim); } /* Green outline and glow on hover */
+.card__icon { color: var(--green); font-weight: 700; font-size: .9rem; margin-bottom: 3rem; letter-spacing: .1em; } /* Small green card number */
+.card h3 { font-size: 1.5rem; letter-spacing: -.02em; margin-bottom: .75rem; } /* Card title */
+.card p { color: var(--muted); font-size: .98rem; margin-bottom: 1.5rem; } /* Grey card description */
+.tag {
+  display: inline-block; padding: 4px 12px; border-radius: 99px; /* Pill-shaped label */
+  background: var(--green-dim); color: var(--green); font-size: .75rem; font-weight: 600; /* Soft green background with green text */
+}
+
+/* ===== TIMELINE ===== */
+.timeline { list-style: none; position: relative; padding-left: 40px; max-width: 640px; } /* No numbers; space on left for the line */
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; /* Vertical line down the left side */
+  background: linear-gradient(to bottom, var(--green), rgba(48,209,88,.1)); /* Green fading out toward the bottom */
+  transform-origin: top; transform: scaleY(var(--line, 0)); /* Grows downward based on scroll progress set by JS */
+}
+.timeline li { position: relative; margin-bottom: 3rem; } /* Each step; relative so the dot can be placed on it */
+.timeline h3 { font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: .3rem; } /* Step title */
+.timeline p { color: var(--muted); }            /* Grey step description */
+.dot {
+  position: absolute; left: -40px; top: 6px;   /* Place the dot on the timeline line */
+  width: 16px; height: 16px; border-radius: 50%; /* Small circle */
+  background: var(--green); box-shadow: 0 0 16px var(--green); /* Solid green with glow */
+}
+.dot--next { background: transparent; border: 2px solid var(--green); animation: pulse 2s infinite; } /* Hollow ring that pulses for the future step */
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(48,209,88,.6); } 100% { box-shadow: 0 0 0 18px rgba(48,209,88,0); } } /* Ripple expands outward and fades */
+
+/* ===== CONTACT ===== */
+.contact { text-align: center; align-items: center; } /* Centre everything in Contact */
+.btn {
+  display: inline-block; padding: 18px 44px; border-radius: 99px; /* Large pill-shaped button */
+  background: var(--green); color: #000; font-weight: 600; font-size: 1.1rem; /* Green button with black text */
+  transition: box-shadow .4s, background .3s;   /* Smooth hover effects */
+}
+.btn:hover { box-shadow: 0 0 50px rgba(48,209,88,.6); background: #4ae576; } /* Glow and lighter green on hover */
+.footer {
+  position: absolute; bottom: 32px; left: 8vw; right: 8vw; /* Pinned to the bottom of the section */
+  display: flex; justify-content: space-between; /* Copyright left, location right */
+  color: var(--muted); font-size: .85rem;       /* Small grey text */
+}
+
+/* ===== SCROLL REVEAL ANIMATION ===== */
+.reveal {
+  opacity: 0; transform: translateY(50px) scale(.98); filter: blur(8px); /* Hidden start: transparent, lowered, blurred */
+  transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); /* Smooth transition into view */
+}
+.reveal.in { opacity: 1; transform: none; filter: blur(0); } /* Final state once JS adds the "in" class */
+.cards .card:nth-child(2) { transition-delay: .1s, .1s, .1s, 0s, 0s; } /* Card 2 appears slightly later (staggered) */
+.cards .card:nth-child(3) { transition-delay: .2s, .2s, .2s, 0s, 0s; } /* Card 3 appears later still */
+.cards .card:nth-child(4) { transition-delay: .3s, .3s, .3s, 0s, 0s; } /* Card 4 appears last */
+
+/* ===== MOBILE ADJUSTMENTS ===== */
+@media (max-width: 640px) {                     /* Applies only on narrow screens */
+  .nav__links { gap: 1rem; }                    /* Tighter nav links */
+  .section { padding: 120px 6vw; }              /* Less side padding on phones */
+  .glow { display: none; }                      /* Hide cursor glow (no mouse on touch) */
+}
+
+/* ===== ACCESSIBILITY: respect users who prefer less motion ===== */
+@media (prefers-reduced-motion: reduce) {       /* Applies if the user's device asks for reduced motion */
+  *, *::before, *::after { animation: none !important; transition: none !important; } /* Turn off all animations and transitions */
+  .reveal, .line__inner { opacity: 1; transform: none; filter: none; } /* Show content immediately */
+  .divider span { height: 100%; }               /* Show dividers fully drawn */
+  .statement .w { color: var(--text); }         /* Show the whole paragraph lit up */
+}

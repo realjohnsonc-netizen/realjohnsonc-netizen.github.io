@@ -1,0 +1,129 @@
+<!DOCTYPE html> <!-- Tells the browser this is an HTML5 document -->
+<html lang="en"> <!-- Root element; language set to English for accessibility/SEO -->
+<head> <!-- Holds page metadata, not visible content -->
+  <meta charset="UTF-8" /> <!-- Uses UTF-8 so all characters display correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Makes the page scale properly on phones -->
+  <title>Chris Johnson — Aspiring IT Professional</title> <!-- Text shown in the browser tab -->
+  <meta name="description" content="Chris Johnson, aspiring IT professional from Toronto. CEE-TECH student, CompTIA A+ candidate, and documentary director." /> <!-- Summary shown by search engines -->
+  <link rel="stylesheet" href="style.css" /> <!-- Loads the external CSS file for all styling -->
+</head> <!-- End of head -->
+<body> <!-- Holds everything visible on the page -->
+  <div class="progress" id="progress"></div> <!-- Green scroll-progress bar; width is set by JavaScript -->
+  <div class="glow" id="glow"></div> <!-- Soft green light that follows the mouse cursor -->
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="nav" id="nav"> <!-- Fixed top bar; JavaScript hides it when scrolling down -->
+    <a href="#top" class="nav__logo">CJ<span>.</span></a> <!-- Logo that jumps to the top; the dot is coloured green -->
+    <ul class="nav__links"> <!-- List of navigation links -->
+      <li><a href="#about">About</a></li> <!-- Jumps to the About section -->
+      <li><a href="#skills">Skills</a></li> <!-- Jumps to the skills cards section -->
+      <li><a href="#journey">Journey</a></li> <!-- Jumps to the timeline section -->
+      <li><a href="#contact">Contact</a></li> <!-- Jumps to the contact section -->
+    </ul> <!-- End of link list -->
+  </nav> <!-- End of navigation bar -->
+
+  <!-- ========== HERO (first screen) ========== -->
+  <header class="hero section" id="top"> <!-- Full-screen intro; id lets the logo link back here -->
+    <p class="eyebrow reveal">Toronto, Canada</p> <!-- Small green label above the name; fades in on load -->
+    <h1 class="hero__title"> <!-- Main page heading (your name) -->
+      <span class="line"><span class="line__inner">Chris</span></span> <!-- First name; outer span clips, inner span slides up -->
+      <span class="line"><span class="line__inner green">Johnson.</span></span> <!-- Last name with shimmering green gradient -->
+    </h1> <!-- End of main heading -->
+    <p class="hero__sub reveal"> <!-- Subtitle under the name -->
+      Aspiring IT professional. <span id="typed" class="green"></span><span class="cursor">|</span> <!-- JS types rotating phrases into #typed; the | is a blinking cursor -->
+    </p> <!-- End of subtitle -->
+    <a href="#about" class="scroll-cue reveal" aria-label="Scroll to about"> <!-- Mouse-shaped icon that links down to About -->
+      <span></span> <!-- Small dot that animates downward inside the icon -->
+    </a> <!-- End of scroll cue -->
+  </header> <!-- End of hero -->
+
+  <div class="divider"><span></span></div> <!-- Animated green line drawn between sections -->
+
+  <!-- ========== ABOUT ========== -->
+  <section class="section about" id="about"> <!-- About section; target of the About nav link -->
+    <p class="eyebrow reveal">About</p> <!-- Small green section label -->
+    <p class="statement reveal-words"> <!-- Your paragraph; JS splits it into words that light up on scroll -->
+      I'm Chris Johnson, an aspiring IT professional from Toronto, currently enrolled in the CEE-TECH program at the CEE Centre for Young Black Professionals. Alongside my coursework, I'm actively studying for my CompTIA A+ certification and am excited to break into the tech industry. I also bring a strong background in film and media production, including directing a documentary last year, which has sharpened my problem solving and technical troubleshooting skills as I transition into tech.
+    </p> <!-- End of paragraph -->
+  </section> <!-- End of About -->
+
+  <div class="divider"><span></span></div> <!-- Animated divider line between About and Skills -->
+
+  <!-- ========== SKILLS / HIGHLIGHT CARDS ========== -->
+  <section class="section cards-section" id="skills"> <!-- Skills section; target of the Skills nav link -->
+    <p class="eyebrow reveal">What I bring</p> <!-- Small green section label -->
+    <h2 class="h2 reveal">Technical focus.<br /><span class="green">Creative edge.</span></h2> <!-- Section headline with green second line -->
+    <div class="cards"> <!-- Responsive grid that holds the four cards -->
+      <article class="card reveal" data-tilt> <!-- Card 1; data-tilt enables the 3D hover effect in JS -->
+        <div class="card__icon">01</div> <!-- Card number -->
+        <h3>CompTIA A+</h3> <!-- Card title -->
+        <p>Actively studying hardware, networking, operating systems, security and the troubleshooting methodology.</p> <!-- Card description -->
+        <span class="tag">In progress</span> <!-- Green status pill -->
+      </article> <!-- End of card 1 -->
+      <article class="card reveal" data-tilt> <!-- Card 2 with tilt effect -->
+        <div class="card__icon">02</div> <!-- Card number -->
+        <h3>CEE-TECH</h3> <!-- Card title -->
+        <p>Enrolled in the CEE Centre for Young Black Professionals technology program, building a career foundation in IT.</p> <!-- Card description -->
+        <span class="tag">Enrolled</span> <!-- Green status pill -->
+      </article> <!-- End of card 2 -->
+      <article class="card reveal" data-tilt> <!-- Card 3 with tilt effect -->
+        <div class="card__icon">03</div> <!-- Card number -->
+        <h3>Problem Solving</h3> <!-- Card title -->
+        <p>Technical troubleshooting sharpened under real production pressure, where the shoot can't wait.</p> <!-- Card description -->
+        <span class="tag">Proven</span> <!-- Green status pill -->
+      </article> <!-- End of card 3 -->
+      <article class="card reveal" data-tilt> <!-- Card 4 with tilt effect -->
+        <div class="card__icon">04</div> <!-- Card number -->
+        <h3>Media Production</h3> <!-- Card title -->
+        <p>A strong film and media background, including directing a documentary last year from concept to finish.</p> <!-- Card description -->
+        <span class="tag">Directed</span> <!-- Green status pill -->
+      </article> <!-- End of card 4 -->
+    </div> <!-- End of card grid -->
+  </section> <!-- End of Skills -->
+
+  <div class="divider"><span></span></div> <!-- Animated divider line between Skills and Journey -->
+
+  <!-- ========== JOURNEY / TIMELINE ========== -->
+  <section class="section journey" id="journey"> <!-- Journey section; target of the Journey nav link -->
+    <p class="eyebrow reveal">Journey</p> <!-- Small green section label -->
+    <h2 class="h2 reveal">From the set<br /><span class="green">to the server room.</span></h2> <!-- Section headline -->
+    <ol class="timeline"> <!-- Ordered list styled as a vertical timeline; a green line fills as you scroll -->
+      <li class="reveal"> <!-- Timeline step 1 -->
+        <span class="dot"></span> <!-- Glowing green marker on the timeline -->
+        <h3>Film &amp; Media Production</h3> <!-- Step title (&amp; displays as &) -->
+        <p>Built a foundation in problem solving, equipment and workflows. Directed a documentary last year.</p> <!-- Step description -->
+      </li> <!-- End of step 1 -->
+      <li class="reveal"> <!-- Timeline step 2 -->
+        <span class="dot"></span> <!-- Timeline marker -->
+        <h3>CEE-TECH Program</h3> <!-- Step title -->
+        <p>Joined the CEE Centre for Young Black Professionals to make the move into technology.</p> <!-- Step description -->
+      </li> <!-- End of step 2 -->
+      <li class="reveal"> <!-- Timeline step 3 -->
+        <span class="dot"></span> <!-- Timeline marker -->
+        <h3>CompTIA A+ Certification</h3> <!-- Step title -->
+        <p>Currently studying, with the goal of breaking into the tech industry.</p> <!-- Step description -->
+      </li> <!-- End of step 3 -->
+      <li class="reveal"> <!-- Timeline step 4 (future goal) -->
+        <span class="dot dot--next"></span> <!-- Hollow, pulsing marker meaning "up next" -->
+        <h3>Next: IT Support Role</h3> <!-- Step title -->
+        <p>Ready to bring creativity and a troubleshooting mindset to a team.</p> <!-- Step description -->
+      </li> <!-- End of step 4 -->
+    </ol> <!-- End of timeline -->
+  </section> <!-- End of Journey -->
+
+  <div class="divider"><span></span></div> <!-- Animated divider line between Journey and Contact -->
+
+  <!-- ========== CONTACT ========== -->
+  <section class="section contact" id="contact"> <!-- Contact section; target of the Contact nav link -->
+    <p class="eyebrow reveal">Contact</p> <!-- Small green section label -->
+    <h2 class="h2 big reveal">Let's work<br /><span class="green">together.</span></h2> <!-- Extra-large closing headline -->
+    <a class="btn reveal magnetic" href="mailto:your.email@example.com">Get in touch</a> <!-- Email button (replace the placeholder address); "magnetic" makes it follow the cursor -->
+    <footer class="footer reveal"> <!-- Footer pinned to the bottom of the section -->
+      <span>© <span id="year"></span> Chris Johnson</span> <!-- Copyright; JS fills in the current year -->
+      <span>Toronto, ON</span> <!-- Location label -->
+    </footer> <!-- End of footer -->
+  </section> <!-- End of Contact -->
+
+  <script src="script.js"></script> <!-- Loads the JavaScript file last so the page elements already exist -->
+</body> <!-- End of body -->
+</html> <!-- End of document -->
